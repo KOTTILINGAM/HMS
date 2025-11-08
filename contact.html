@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+<link rel="shortcut icon" type="image/x-icon" href="images/favicon.png" />
+<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<link rel="stylesheet" href="vendor/fontawesome/css/font-awesome.min.css">
+<link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="contact.css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script >
+    function alphaOnly(event) {
+  var key = event.keyCode;
+  return ((key >= 65 && key <= 90) || key == 8 || key == 32);
+};
+    
+    // Handle feedback form submission
+    document.addEventListener('DOMContentLoaded', function() {
+        const feedbackForm = document.getElementById('feedbackForm');
+        const feedbackMessage = document.getElementById('feedback-message');
+        
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                
+                fetch('feedback.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        feedbackMessage.innerHTML = '<div class="alert alert-success" role="alert"><i class="fa fa-check-circle"></i> ' + data.message + '</div>';
+                        feedbackMessage.style.display = 'block';
+                        feedbackForm.reset();
+                        
+                        // Hide message after 5 seconds
+                        setTimeout(function() {
+                            feedbackMessage.style.display = 'none';
+                        }, 5000);
+                    } else {
+                        feedbackMessage.innerHTML = '<div class="alert alert-danger" role="alert"><i class="fa fa-exclamation-circle"></i> ' + data.message + '</div>';
+                        feedbackMessage.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    feedbackMessage.innerHTML = '<div class="alert alert-danger" role="alert"><i class="fa fa-exclamation-circle"></i> Error: ' + error + '</div>';
+                    feedbackMessage.style.display = 'block';
+                });
+            });
+        }
+        
+        // Star rating visual feedback
+        const stars = document.querySelectorAll('.rating-input input');
+        stars.forEach(star => {
+            star.addEventListener('change', function() {
+                const value = this.value;
+                const allLabels = document.querySelectorAll('.rating-input label');
+                allLabels.forEach((label, index) => {
+                    if (index < value) {
+                        label.style.color = '#ffc107';
+                    } else {
+                        label.style.color = '#ddd';
+                    }
+                });
+            });
+        });
+    });
+  </script>
+
+<style >
+    body{
+    background: -webkit-linear-gradient(left, #3931af, #00c6ff);
+}
+  .contact-form {
+    background: #f8f9fa;
+    border-top-left-radius: 10% 50%;
+    border-bottom-left-radius: 10% 50%;
+    border-top-right-radius: 10% 50%;
+    border-bottom-right-radius: 10% 50%;
+}
+</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav" >
+    <div class="container">
+
+      <a class="navbar-brand js-scroll-trigger" href="index.php" style="margin-top: 10px;margin-left:-65px;font-family: 'IBM Plex Sans', sans-serif;"><h4><i class="fa fa-user-plus" aria-hidden="true"></i>&nbsp GLOBAL HOSPITALS</h4></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item" style="margin-right: 40px;">
+            <a class="nav-link js-scroll-trigger" href="index.php" style="color: white;font-family: 'IBM Plex Sans', sans-serif;"><h6>HOME</h6></a>
+          </li>
+
+          <li class="nav-item" style="margin-right: 40px;">
+            <a class="nav-link js-scroll-trigger" href="services.html" style="color: white;font-family: 'IBM Plex Sans', sans-serif;"><h6>ABOUT US</h6></a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link js-scroll-trigger" href="contact.html" style="color: white;font-family: 'IBM Plex Sans', sans-serif;"><h6>CONTACT</h6></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+
+
+
+
+
+
+    <div class="container contact-form" style="font-family: 'IBM Plex Sans', sans-serif;">
+            <div class="contact-image">
+                <img src="https://image.ibb.co/kUagtU/rocket_contact.png" alt="rocket_contact"/>
+            </div>
+            <form method="post" action="contact.php">
+                <h3>Drop Us a Message</h3>
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                    <h5 style="color: #1976d2; margin-bottom: 10px;"><i class="fa fa-phone" aria-hidden="true"></i> Contact Information</h5>
+                    <p style="margin-bottom: 5px;"><strong>Mobile:</strong> <a href="tel:+917200517666" style="color: #1976d2; text-decoration: none;">+91 7200517666</a></p>
+                    <p style="margin-bottom: 0;"><strong>Email:</strong> <a href="mailto:info@globalhospitals.com" style="color: #1976d2; text-decoration: none;">info@globalhospitals.com</a></p>
+                </div>
+               <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <input type="text" name="txtName" class="form-control" placeholder="Your Name *" value="" onkeydown="return alphaOnly(event);" required/>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="txtEmail" class="form-control" placeholder="Your Email *" value="" required />
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="txtPhone" class="form-control" placeholder="Your Phone Number *" value="" minlength="10" maxlength="10" required />
+                        </div>
+                        <div class="form-group" >
+                            <input type="submit" name="btnSubmit" class="btnContact"   value="Send Message" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group" >
+                            <textarea name="txtMsg" class="form-control" placeholder="Your Message *" style="width: 100%; height: 150px;" required></textarea>
+                        </div>
+                    </div>
+                </div>
+            </form>
+    </div>
+
+    <!-- Patient Feedback Section -->
+    <div class="container" style="margin-top: 60px; margin-bottom: 60px; font-family: 'IBM Plex Sans', sans-serif;">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 style="text-align: center; color: #3931af; margin-bottom: 10px;">
+                    <i class="fa fa-comments"></i> Patient Feedback
+                </h2>
+                <p style="text-align: center; color: #666; margin-bottom: 30px;">Help us improve our services by sharing your experience</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    
+                    <div id="feedback-message" style="display: none; margin-bottom: 20px;"></div>
+                    
+                    <form id="feedbackForm" method="POST" action="feedback.php">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="patient_name" style="color: #3931af; font-weight: 600;">Your Name *</label>
+                                    <input type="text" class="form-control" id="patient_name" name="patient_name" placeholder="Enter your full name" required onkeydown="return alphaOnly(event);">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="patient_email" style="color: #3931af; font-weight: 600;">Email Address *</label>
+                                    <input type="email" class="form-control" id="patient_email" name="patient_email" placeholder="your.email@example.com" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="patient_phone" style="color: #3931af; font-weight: 600;">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="patient_phone" name="patient_phone" placeholder="10-digit phone number" minlength="10" maxlength="10" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="visit_date" style="color: #3931af; font-weight: 600;">Date of Visit</label>
+                                    <input type="date" class="form-control" id="visit_date" name="visit_date">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="service_category" style="color: #3931af; font-weight: 600;">Service Category *</label>
+                                    <select class="form-control" id="service_category" name="service_category" required>
+                                        <option value="">-- Select Category --</option>
+                                        <option value="Emergency Care">Emergency Care</option>
+                                        <option value="Consultation">Consultation</option>
+                                        <option value="Prescription">Prescription</option>
+                                        <option value="Appointment">Appointment</option>
+                                        <option value="Staff Behavior">Staff Behavior</option>
+                                        <option value="Cleanliness">Cleanliness</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="color: #3931af; font-weight: 600;">Rating (1-5 Stars) *</label>
+                                    <div style="margin-top: 10px;">
+                                        <div class="rating-input">
+                                            <input type="radio" id="star5" name="rating" value="5" required>
+                                            <label for="star5" style="color: #ffc107; font-size: 24px; cursor: pointer; margin-right: 10px;">★</label>
+                                            
+                                            <input type="radio" id="star4" name="rating" value="4">
+                                            <label for="star4" style="color: #ffc107; font-size: 24px; cursor: pointer; margin-right: 10px;">★</label>
+                                            
+                                            <input type="radio" id="star3" name="rating" value="3">
+                                            <label for="star3" style="color: #ffc107; font-size: 24px; cursor: pointer; margin-right: 10px;">★</label>
+                                            
+                                            <input type="radio" id="star2" name="rating" value="2">
+                                            <label for="star2" style="color: #ffc107; font-size: 24px; cursor: pointer; margin-right: 10px;">★</label>
+                                            
+                                            <input type="radio" id="star1" name="rating" value="1">
+                                            <label for="star1" style="color: #ffc107; font-size: 24px; cursor: pointer;">★</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="feedback_text" style="color: #3931af; font-weight: 600;">Your Feedback *</label>
+                            <textarea class="form-control" id="feedback_text" name="feedback_text" placeholder="Please share your detailed feedback, suggestions, or concerns..." rows="6" style="resize: vertical;" required></textarea>
+                            <small style="color: #999;">Maximum 1000 characters</small>
+                        </div>
+                        
+                        <div class="form-group" style="text-align: center; margin-top: 30px;">
+                            <button type="submit" class="btn" style="background: linear-gradient(135deg, #3931af, #00c6ff); color: white; padding: 12px 40px; font-size: 16px; border: none; border-radius: 25px; cursor: pointer; font-weight: 600; transition: all 0.3s;">
+                                <i class="fa fa-send-o"></i> Submit Feedback
+                            </button>
+                            <button type="reset" class="btn" style="background: #e0e0e0; color: #333; padding: 12px 40px; font-size: 16px; border: none; border-radius: 25px; cursor: pointer; font-weight: 600; margin-left: 10px;">
+                                Clear Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Map Section -->
+    <div class="container-fluid" style="margin-top: 50px; margin-bottom: 30px;">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 style="text-align: center; color: #3931af; margin-bottom: 30px; font-family: 'IBM Plex Sans', sans-serif;">
+                    <i class="fa fa-map-marker" aria-hidden="true"></i> Find Us On The Map
+                </h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <!-- Landmark Info Card with Buttons -->
+                <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%); padding: 30px; border-radius: 10px; border-left: 4px solid #3931af; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <h4 style="color: #3931af; margin-bottom: 12px; margin-top: 0;">
+                                <i class="fa fa-map-marker" style="margin-right: 12px; font-size: 24px;"></i>Hospital Location
+                            </h4>
+                            <p style="margin-bottom: 8px; color: #333; font-size: 16px;">
+                                <strong>Global Hospitals</strong>
+                            </p>
+                            <p style="margin-bottom: 0; color: #666; font-size: 14px; line-height: 1.6;">
+                                Medical Complex Building<br>
+                                Downtown Area<br>
+                                India
+                            </p>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <a href="https://www.google.com/maps/search/Global+Hospitals+India/@19.08,72.88,15z" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               style="background: linear-gradient(135deg, #3931af, #342ac1); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(57, 49, 175, 0.3); transition: all 0.3s; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px;"
+                               onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 16px rgba(57, 49, 175, 0.5)';"
+                               onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 12px rgba(57, 49, 175, 0.3)';">
+                                <i class="fa fa-map-marker"></i> Open Google Maps
+                            </a>
+                            <a href="https://www.google.com/maps/search/Global+Hospitals+India/@19.08,72.88,15z" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               style="background: linear-gradient(135deg, #00c6ff, #3931af); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0, 198, 255, 0.3); transition: all 0.3s; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px;"
+                               onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 16px rgba(0, 198, 255, 0.5)';"
+                               onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 12px rgba(0, 198, 255, 0.3)';">
+                                <i class="fa fa-location-arrow"></i> Get Directions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hospital Details & Map Info -->
+        <div class="row" style="margin-top: 40px;">
+            <div class="col-md-6">
+                <div style="background: linear-gradient(135deg, #3931af 0%, #00c6ff 100%); color: white; padding: 30px; border-radius: 10px;">
+                    <h4 style="margin-bottom: 20px;"><i class="fa fa-hospital-o"></i> Hospital Address</h4>
+                    <p style="font-size: 16px; line-height: 1.8;">
+                        <strong>Global Hospitals</strong><br>
+                        Medical Complex Building<br>
+                        Downtown Area<br>
+                        India
+                    </p>
+                    <hr style="border-color: rgba(255,255,255,0.3);">
+                    <h5 style="margin-top: 20px; margin-bottom: 15px;"><i class="fa fa-clock-o"></i> Working Hours</h5>
+                    <p style="margin-bottom: 5px;"><strong>Monday - Saturday:</strong> 8:00 AM - 10:00 PM</p>
+                    <p style="margin-bottom: 0;"><strong>Sunday:</strong> 9:00 AM - 8:00 PM</p>
+                    <p style="margin-top: 10px; color: #ffeb3b;"><strong>Emergency:</strong> Available 24/7</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div style="background: #f8f9fa; color: #333; padding: 30px; border-radius: 10px; border-left: 4px solid #3931af;">
+                    <h4 style="color: #3931af; margin-bottom: 20px;"><i class="fa fa-info-circle"></i> Get In Touch</h4>
+                    <p style="margin-bottom: 15px;">
+                        <i class="fa fa-phone" style="color: #3931af; width: 25px;"></i>
+                        <strong>Phone:</strong> <a href="tel:+917200517666" style="color: #3931af; text-decoration: none;">+91 7200517666</a>
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        <i class="fa fa-envelope" style="color: #3931af; width: 25px;"></i>
+                        <strong>Email:</strong> <a href="mailto:info@globalhospitals.com" style="color: #3931af; text-decoration: none;">info@globalhospitals.com</a>
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        <i class="fa fa-globe" style="color: #3931af; width: 25px;"></i>
+                        <strong>Website:</strong> <a href="http://localhost/hms" style="color: #3931af; text-decoration: none;">www.globalhospitals.com</a>
+                    </p>
+                    <hr style="border-color: #e0e0e0; margin: 20px 0;">
+                    <h5 style="color: #3931af; margin-bottom: 15px;"><i class="fa fa-stethoscope"></i> Services</h5>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check" style="color: #28a745; margin-right: 10px;"></i>Emergency Care</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check" style="color: #28a745; margin-right: 10px;"></i>Consultation Services</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check" style="color: #28a745; margin-right: 10px;"></i>Prescription Management</li>
+                        <li style="margin-bottom: 0;"><i class="fa fa-check" style="color: #28a745; margin-right: 10px;"></i>Online Appointments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+
